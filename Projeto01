@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reino do RPG - Guia Completo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #8B4513;
+            --secondary: #D2691E;
+            --accent: #CD853F;
+            --dark: #2F1B0C;
+            --light: #F5F5DC;
+            --text: #3E2723;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.05"><path fill="%238B4513" d="M50,5L20,95H80L50,5Z"/></svg>');
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(to right, var(--dark), var(--primary));
+            color: var(--light);
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            border-bottom: 5px solid var(--accent);
+            position: relative;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 0.5rem;
+            font-family: 'Palatino Linotype', 'Book Antiqua', serif;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        nav {
+            background-color: var(--primary);
+            padding: 0.8rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        nav ul li {
+            margin: 0 1rem;
+        }
+        
+        nav ul li a {
+            color: var(--light);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+        }
+        
+        nav ul li a i {
+            margin-right: 0.5rem;
+        }
+        
+        nav ul li a:hover {
+            background-color: var(--accent);
+            transform: translateY(-2px);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(139, 69, 19, 0.8), rgba(47, 27, 12, 0.9)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%238B4513"/><path d="M20,20L80,80M80,20L20,80" stroke="%23CD853F" stroke-width="5"/></svg>');
+            background-size: cover;
+            color: var(--light);
+            padding: 4rem 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .hero h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--light);
+            padding: 0.8rem 1.8rem;
+            text-decoration: none;
+            border-radius: 30px;
+            margin-top: 1rem;
+            transition: all 0.3s;
+            font-weight: bold;
+            border: 2px solid var(--light);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .btn:hover {
+            background-color: var(--light);
+            color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin: 2.5rem 0 1.5rem;
+            color: var(--primary);
+            font-size: 2rem;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 0.5rem;
+            font-family: 'Palatino Linotype', 'Book Antiqua', serif;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid var(--accent);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+        
+        .card-header {
+            background-color: var(--primary);
+            color: var(--light);
+            padding: 1rem;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+        }
+        
+        .card-body ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .card-body ul li {
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed var(--accent);
+            display: flex;
+            align-items: center;
+        }
+        
+        .card-body ul li:last-child {
+            border-bottom: none;
+        }
+        
+        .card-body ul li i {
+            color: var(--primary);
+            margin-right: 0.8rem;
+        }
+        
+        .dice-roller {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            text-align: center;
+            border: 2px solid var(--primary);
+        }
+        
+        .dice-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .dice-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: background-color 0.3s;
+        }
+        
+        .dice-btn:hover {
+            background-color: var(--secondary);
+        }
+        
+        .dice-result {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 1rem 0;
+            color: var(--primary);
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        footer {
+            background: linear-gradient(to right, var(--dark), var(--primary));
+            color: var(--light);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            border-top: 5px solid var(--accent);
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1rem 0;
+        }
+        
+        .social-links a {
+            color: var(--light);
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--accent);
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav ul li {
+                margin: 0.3rem 0;
+                width: 100%;
+                text-align: center;
+            }
+            
+            .hero {
+                padding: 2.5rem 1rem;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .dice-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .dice-btn {
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-dragon"></i> Reino do RPG</h1>
+        <p>Seu guia completo para aventuras épicas e mundos fantásticos</p>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="#inicio"><i class="fas fa-home"></i> Início</a></li>
+            <li><a href="#regras"><i class="fas fa-book"></i> Regras Básicas</a></li>
+            <li><a href="#classes"><i class="fas fa-user"></i> Classes</a></li>
+            <li><a href="#racas"><i class="fas fa-paw"></i> Raças</a></li>
+            <li><a href="#magias"><i class="fas fa-hat-wizard"></i> Magias</a></li>
+            <li><a href="#dados"><i class="fas fa-dice"></i> Rolador de Dados</a></li>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <section class="hero" id="inicio">
+            <h2>Bem-vindo, Aventureiro!</h2>
+            <p>Explore este compêndio de conhecimentos sobre RPG de mesa. Aqui você encontrará tudo que precisa para criar personagens memoráveis e viver aventuras inesquecíveis em mundos de fantasia.</p>
+            <a href="#regras" class="btn">Comece Sua Jornada</a>
+        </section>
+        
+        <h2 class="section-title" id="regras">Regras Básicas</h2>
+        <div class="content-grid">
+            <div class="card">
+                <div class="card-header">Criação de Personagem</div>
+                <div class="card-body">
+                    <ul>
+                        <li><i class="fas fa-dice-d20"></i> Escolha uma raça</li>
+                        <li><i class="fas fa-chess-knight"></i> Selecione uma classe</li>
+                        <li><i class="fas fa-chart-bar"></i> Distribua atributos</li>
+                        <li><i class="fas fa-toolbox"></i> Escolha equipamentos</li>
+                        <li><i class="fas fa-scroll"></i> Defina antecedentes</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">Sistemas de Combate</div>
+                <div class="card-body">
+                    <ul>
+                        <li><i class="fas fa-shield-alt"></i> Rodada de combate</li>
+                        <li><i class="fas fa-fist-raised"></i> Ataques e dano</li>
+                        <li><i class="fas fa-heart"></i> Pontos de vida</li>
+                        <li><i class="fas fa-running"></i> Movimento e posição</li>
+                        <li><i class="fas fa-magic"></i> Ações especiais</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">Testes de Habilidade</div>
+                <div class="card-body">
+                    <ul>
+                        <li><i class="fas fa-dice"></i> Testes de atributo</li>
+                        <li><i class="fas fa-eye"></i> Testes de percepção</li>
+                        <li><i class="fas fa-user-secret"></i> Testes de furtividade</li>
+                        <li><i class="fas fa-comments"></i> Testes de persuasão</li>
+                        <li><i class="fas fa-search"></i> Testes de investigação</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <h2 class="section-title" id="classes">Classes de Personagem</h2>
+        <div class="content-grid">
+            <div class="card">
+                <div class="card-header">Guerreiro</div>
+                <div class="card-body">
+                    <p>Mestres do combate corpo a corpo, especializados em armas e armaduras pesadas.</p>
+                    <ul>
+                        <li><i class="fas fa-shield-alt"></i> Alta resistência</li>
+                        <li><i class="fas fa-swords"></i> Dano físico elevado</li>
+                        <li><i class="fas fa-fist-raised"></i> Múltiplos ataques</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">Mago</div>
+                <div class="card-body">
+                    <p>Usuários de magia arcana que estudam os segredos do universo para moldar a realidade.</p>
+                    <ul>
+                        <li><i class="fas fa-fire"></i> Dano elemental</li>
+                        <li><i class="fas fa-hat-wizard"></i> Grande variedade de feitiços</li>
+                        <li><i class="fas fa-brain"></i> Inteligência elevada</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">Ladino</div>
+                <div class="card-body">
+                    <p>Especialistas em furtividade, armadilhas e ataques surpresa, perfeitos para exploração.</p>
+                    <ul>
+                        <li><i class="fas fa-user-secret"></i> Habilidades furtivas</li>
+                        <li><i class="fas fa-bomb"></i> Armadilhas e truques</li>
+                        <li><i class="fas fa-eye"></i> Perícia em investigação</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <h2 class="section-title" id="racas">Raças Disponíveis</h2>
+        <div class="content-grid">
+            <div class="card">
+                <div class="card-header">Humanos</div>
+                <div class="card-body">
+                    <p>Adaptáveis e ambiciosos, os humanos se espalham por todos os reinos conhecidos.</p>
+                    <ul>
+                        <li><i class="fas fa-user"></i> Versáteis e adaptáveis</li>
+                        <li><i class="fas fa-star"></i> Bônus em todos os atributos</li>
+                        <li><i class="fas fa-comments"></i> Habilidade social aprimorada</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">Elfos</div>
+                <div class="card-body">
+                    <p>Graciosos e longevos, com uma conexão profunda com a magia e a natureza.</p>
+                    <ul>
+                        <li><i class="fas fa-leaf"></i> Conexão com a natureza</li>
+                        <li><i class="fas fa-magic"></i> Afinidade mágica natural</li>
+                        <li><i class="fas fa-eye"></i> Visão no escuro</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">Anões</div>
+                <div class="card-body">
+                    <p>Robustos e resistentes, mestres na arte da metalurgia e da construção.</p>
+                    <ul>
+                        <li><i class="fas fa-mountain"></i> Resistência a venenos</li>
+                        <li><i class="fas fa-hammer"></i> Perícia com armas pesadas</li>
+                        <li><i class="fas fa-gem"></i> Conhecimento de pedras preciosas</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <h2 class="section-title" id="magias">Sistema de Magia</h2>
+        <div class="content-grid">
+            <div class="card">
+                <div class="card-header">Escolas de Magia</div>
+                <div class="card-body">
+                    <ul>
+                        <li><i class="fas fa-fire"></i> Evocação - Magia de elemento e energia</li>
+                        <li><i class="fas fa-brain"></i> Abjuração - Magia de proteção</li>
+                        <li><i class="fas fa-eye"></i> Adivinhação - Magia de conhecimento</li>
+                        <li><i class="fas fa-cloud"></i> Conjuração - Criação e teletransporte</li>
+                        <li><i class="fas fa-skull"></i> Necromancia - Magia de vida e morte</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">Feitiços por Nível</div>
+                <div class="card-body">
+                    <ul>
+                        <li><i class="fas fa-star"></i> Truques - Magias menores sem custo</li>
+                        <li><i class="fas fa-star"></i><i class="fas fa-star"></i> 1º Nível - Magias básicas de aprendizado</li>
+                        <li><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> 2º-3º Nível - Magias de poder moderado</li>
+                        <li><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> 4º-5º Nível - Magias poderosas</li>
+                        <li><i class="fas fa-crown"></i> 6º+ Nível - Magias lendárias e épicas</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <h2 class="section-title" id="dados">Rolador de Dados</h2>
+        <div class="dice-roller">
+            <h3>Role os dados para sua aventura!</h3>
+            <div class="dice-controls">
+                <button class="dice-btn" onclick="rollDice(4)">D4</button>
+                <button class="dice-btn" onclick="rollDice(6)">D6</button>
+                <button class="dice-btn" onclick="rollDice(8)">D8</button>
+                <button class="dice-btn" onclick="rollDice(10)">D10</button>
+                <button class="dice-btn" onclick="rollDice(12)">D12</button>
+                <button class="dice-btn" onclick="rollDice(20)">D20</button>
+                <button class="dice-btn" onclick="rollDice(100)">D100</button>
+            </div>
+            <div class="dice-result" id="diceResult">
+                Clique em um dado para rolar!
+            </div>
+            <div id="diceHistory"></div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Reino do RPG &copy; 2023 - Todos os direitos reservados</p>
+        <p>Este site é um recurso gratuito para a comunidade de RPG</p>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-discord"></i></a>
+            <a href="#"><i class="fab fa-reddit"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        function rollDice(sides) {
+            const result = Math.floor(Math.random() * sides) + 1;
+            const diceResult = document.getElementById('diceResult');
+            
+            // Efeito visual de rolagem
+            diceResult.innerHTML = '<i class="fas fa-dice-d20 fa-spin"></i> Rolando...';
+            
+            setTimeout(() => {
+                let specialMessage = '';
+                
+                if (sides === 20) {
+                    if (result === 20) {
+                        specialMessage = '<br><strong>CRÍTICO!</strong>';
+                        diceResult.style.color = '#4CAF50';
+                    } else if (result === 1) {
+                        specialMessage = '<br><strong>FALHA CRÍTICA!</strong>';
+                        diceResult.style.color = '#F44336';
+                    } else {
+                        diceResult.style.color = '#8B4513';
+                    }
+                } else {
+                    diceResult.style.color = '#8B4513';
+                }
+                
+                diceResult.innerHTML = `Resultado: <span style="font-size: 2.5rem;">${result}</span>${specialMessage}`;
+                
+                // Adicionar ao histórico
+                addToHistory(sides, result);
+            }, 800);
+        }
+        
+        function addToHistory(sides, result) {
+            const history = document.getElementById('diceHistory');
+            const entry = document.createElement('div');
+            entry.innerHTML = `D${sides}: ${result}`;
+            entry.style.marginTop = '0.5rem';
+            entry.style.padding = '0.3rem';
+            entry.style.backgroundColor = '#f5f5dc';
+            entry.style.borderRadius = '4px';
+            history.appendChild(entry);
+            
+            // Manter apenas os últimos 5 resultados
+            if (history.children.length > 5) {
+                history.removeChild(history.firstChild);
+            }
+        }
+    </script>
+</body>
+</html>
